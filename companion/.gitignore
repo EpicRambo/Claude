@@ -1,0 +1,6 @@
+config.toml
+models/
+.venv/
+__pycache__/
+*.egg-info/
+*.wav

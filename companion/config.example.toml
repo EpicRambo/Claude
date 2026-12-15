@@ -1,0 +1,34 @@
+# Copy to config.toml and edit. Every value can also be set with an env var
+# shown next to it. Values marked GUESS are defaults I picked; change freely.
+
+[display]
+# GUESS: a small monocular HUD is roughly 30 chars x 6 lines of legible text.
+width = 30          # GLASSES_DISPLAY_WIDTH
+lines = 6           # GLASSES_DISPLAY_LINES
+page_seconds = 3.0  # how long each page stays up when the answer is long
+
+[stt]
+# Path to the whisper.cpp CLI. Recent builds call it `whisper-cli`
+# (older ones called it `main`).
+binary = "whisper-cli"                          # GLASSES_WHISPER_BIN
+model = "models/ggml-base.en.bin"               # GLASSES_WHISPER_MODEL
+language = "en"
+
+[audio]
+sample_rate = 16000   # whisper.cpp wants 16 kHz mono
+max_seconds = 15
+
+[llm]
+host = "http://localhost:11434"   # GLASSES_OLLAMA_HOST
+# GUESS: a small model so replies are fast on a laptop.
+model = "llama3.2:3b"             # GLASSES_OLLAMA_MODEL
+system_prompt = """You are an assistant shown on a tiny heads-up display in smart glasses.
+Answer in one or two short sentences. No markdown, no lists, no emoji."""
+history_turns = 6
+
+[tts]
+enabled = false                   # GLASSES_TTS=1 to turn on
+binary = "python3 -m piper_tts"   # GLASSES_PIPER_BIN (a full command is fine)
+voice = "models/en_US-lessac-medium.onnx"  # GLASSES_PIPER_VOICE
+# Command used to play the WAV. GUESS: afplay on macOS, aplay on Linux.
+player = ""                       # empty = auto-detect
